@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sumera 🌼</title>
+
+<style>
+:root {
+  --bg1: #a1c4fd;
+  --bg2: #c2e9fb;
+  --accent: #ff7aa2;
+  --text: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: var(--text);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  text-shadow: 2px 2px var(--accent);
+}
+
+button {
+  padding: 14px 26px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  margin: 12px;
+}
+
+#yesBtn {
+  background: var(--accent);
+  color: white;
+}
+
+#noBtn {
+  background: white;
+  color: var(--accent);
+  position: absolute;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* floating sparkles */
+.sparkle {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="page1">
+  <h1>Hey Sumera 🌼</h1>
+  <h1>Can I send you flowers on Valentine? 💐</h1>
+  <button id="yesBtn">YES 😄</button>
+  <button id="noBtn">NO 🙃</button>
+</div>
+
+<div class="container" id="page2" style="display:none;">
+  <h1>YAYYYY!!! 🎉</h1>
+  <h1>This just made my day, Sumera! 🌈</h1>
+  <p style="color:white;font-size:1.2rem;">
+    Some happy flowers are officially on their way 🌸
+  </p>
+ <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="260">
+
+  <canvas id="fireworks"></canvas>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("music");
+
+// move NO
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// YES click
+document.getElementById("yesBtn").onclick = () => {
+  music.play();
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+  startFireworks();
+  sparkles();
+};
+
+// sparkles
+function sparkles() {
+  setInterval(() => {
+    const sp = document.createElement("div");
+    sp.className = "sparkle";
+    sp.innerText = "✨";
+    sp.style.left = Math.random() * 100 + "vw";
+    sp.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 6000);
+  }, 300);
+}
+
+// fireworks
+function startFireworks() {
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    for (let i = 0; i < 60; i++) {
+      particles.push({
+        x, y,
+        dx: Math.random()*6-3,
+        dy: Math.random()*6-3,
+        life: 100
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+      p.x+=p.dx;
+      p.y+=p.dy;
+      p.life--;
+      ctx.fillStyle="white";
+      ctx.fillRect(p.x,p.y,3,3);
+      if(p.life<=0) particles.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+  }
+
+  setInterval(createFirework,700);
+  animate();
+}
+</script>
+
+</body>
+</html>
